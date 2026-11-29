@@ -476,6 +476,13 @@ filterButtons.forEach((btn) => {
 // 「完了済みを削除」ボタンが押されたとき
 clearButton.addEventListener("click", clearCompleted);
 
+// 別のタブでTODOが変更されたとき、最新のデータを読み込み直す
+window.addEventListener("storage", (e) => {
+  if (e.key !== STORAGE_KEY) return;
+  todos = loadTodos();
+  render();
+});
+
 // 最初の表示
 render();
 ```
@@ -512,6 +519,8 @@ TODOは次のような「オブジェクト」の配列（リスト）で管理�
 - ブラウザの中にデータを保存できる仕組みです。ブラウザを閉じても消えません。
 - 保存できるのは文字だけなので、`JSON.stringify()` で配列を文字に変換して保存し、
   `JSON.parse()` で文字から配列に戻して読み込みます。
+- 同じアプリを2つのタブで開いていると、片方の古いデータで上書きしてしまうことがあります。
+  そこで `storage` イベント（別のタブで保存されたときに届く合図）を受け取り、データを読み込み直しています。
 
 #### よく使っているもの
 

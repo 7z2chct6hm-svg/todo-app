@@ -167,5 +167,12 @@ filterButtons.forEach((btn) => {
 // 「完了済みを削除」ボタンが押されたとき
 clearButton.addEventListener("click", clearCompleted);
 
+// 別のタブでTODOが変更されたとき、最新のデータを読み込み直す
+window.addEventListener("storage", (e) => {
+  if (e.key !== STORAGE_KEY) return;
+  todos = loadTodos();
+  render();
+});
+
 // 最初の表示
 render();
